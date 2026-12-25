@@ -20,6 +20,7 @@ public class TraCuuViewModel
     [Required(ErrorMessage = "Vui lòng nhập ngày sinh.")]
     [Display(Name = "Ngày sinh")]
     [DataType(DataType.Date)]
+    [DisplayFormat(DataFormatString = "{0:dd/MM/yyyy}", ApplyFormatInEditMode = true)]
     public DateTime? NgaySinh { get; set; }
 
     public KetQuaThi? KetQua { get; set; }

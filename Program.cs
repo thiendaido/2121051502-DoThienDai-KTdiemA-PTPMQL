@@ -1,4 +1,16 @@
+using System.Globalization;
+using Microsoft.AspNetCore.Localization;
+
 var builder = WebApplication.CreateBuilder(args);
+
+var vietnameseCulture = new CultureInfo("vi-VN");
+vietnameseCulture.DateTimeFormat.ShortDatePattern = "dd/MM/yyyy";
+builder.Services.Configure<RequestLocalizationOptions>(options =>
+{
+    options.DefaultRequestCulture = new RequestCulture(vietnameseCulture);
+    options.SupportedCultures = [vietnameseCulture];
+    options.SupportedUICultures = [vietnameseCulture];
+});
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
@@ -23,6 +35,7 @@ if (!app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 app.UseRouting();
 
+app.UseRequestLocalization();
 app.UseSession();
 app.UseAuthorization();
 
