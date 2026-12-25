@@ -1,0 +1,29 @@
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+<div class="container auth-page">
+    <div class="auth-card">
+        <div class="text-center mb-4">
+            <span class="brand-logo d-inline-grid mb-3">CFI</span>
+            <h2 class="h4 mb-1">Đăng nhập quản trị</h2>
+            <p class="text-secondary small">Hệ thống tra cứu kết quả CFI - HUMG</p>
+        </div>
+        @if (ViewData["Error"] != null)
+        {
+            <div class="alert alert-danger">@ViewData["Error"]</div>
+        }
+        <form asp-action="Login" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="returnUrl" value="@ViewData["ReturnUrl"]" />
+            <div class="mb-3">
+                <label class="form-label" for="tenDangNhap">Tên đăng nhập</label>
+                <input class="form-control" id="tenDangNhap" name="tenDangNhap" value="admin" autocomplete="username" required />
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="matKhau">Mật khẩu</label>
+                <input class="form-control" id="matKhau" name="matKhau" type="password" value="admin123" autocomplete="current-password" required />
+            </div>
+            <button type="submit" class="btn login-btn w-100">Đăng nhập</button>
+        </form>
+    </div>
+</div>

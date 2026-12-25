@@ -1,0 +1,26 @@
+@model ktptpmql.Models.KetQuaThi
+<form asp-action="@(Model.Id == 0 ? "Create" : "Edit")" method="post">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="row g-3">
+        <div class="col-md-4"><label asp-for="MaSinhVien" class="form-label"></label><input asp-for="MaSinhVien" class="form-control" /><span asp-validation-for="MaSinhVien" class="text-danger small"></span></div>
+        <div class="col-md-4"><label asp-for="HoTen" class="form-label"></label><input asp-for="HoTen" class="form-control" /><span asp-validation-for="HoTen" class="text-danger small"></span></div>
+        <div class="col-md-4"><label asp-for="NgaySinh" class="form-label"></label><input asp-for="NgaySinh" type="date" class="form-control" /><span asp-validation-for="NgaySinh" class="text-danger small"></span></div>
+        <div class="col-md-4"><label asp-for="Lop" class="form-label"></label><input asp-for="Lop" class="form-control" /><span asp-validation-for="Lop" class="text-danger small"></span></div>
+        <div class="col-md-4"><label asp-for="LoaiKyThi" class="form-label"></label><select asp-for="LoaiKyThi" class="form-select"><option>Chuẩn đầu ra Tin học (CFI)</option><option>Ứng dụng CNTT cơ bản</option></select></div>
+        <div class="col-md-4"><label asp-for="DotThi" class="form-label"></label><input asp-for="DotThi" class="form-control" /></div>
+        <div class="col-md-3"><label asp-for="DiemWord" class="form-label"></label><input asp-for="DiemWord" class="form-control" /></div>
+        <div class="col-md-3"><label asp-for="DiemExcel" class="form-label"></label><input asp-for="DiemExcel" class="form-control" /></div>
+        <div class="col-md-3"><label asp-for="DiemPowerPoint" class="form-label"></label><input asp-for="DiemPowerPoint" class="form-control" /></div>
+        <div class="col-md-3"><label asp-for="TongDiem" class="form-label"></label><input asp-for="TongDiem" class="form-control" /></div>
+        <div class="col-md-4"><label asp-for="KetQua" class="form-label"></label><select asp-for="KetQua" class="form-select"><option>Đạt</option><option>Chưa đạt</option></select></div>
+        <div class="col-md-4"><label asp-for="NgayThi" class="form-label"></label><input asp-for="NgayThi" type="date" class="form-control" /></div>
+        <div class="col-md-2"><label asp-for="PhongThi" class="form-label"></label><input asp-for="PhongThi" class="form-control" /></div>
+        <div class="col-md-2"><label asp-for="CaThi" class="form-label"></label><input asp-for="CaThi" class="form-control" /></div>
+    </div>
+    <div class="form-actions">
+        <button type="submit" class="btn search-btn">Lưu</button>
+        <a asp-action="Index" class="btn reset-btn">Hủy</a>
+    </div>
+</form>

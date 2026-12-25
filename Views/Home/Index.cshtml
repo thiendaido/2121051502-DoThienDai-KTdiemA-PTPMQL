@@ -1,8 +1,127 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+@model TraCuuViewModel
+@{
+    ViewData["Title"] = "Tra cứu kết quả";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container page-container">
+    <section class="hero-banner">
+        <div class="hero-badge">CFI</div>
+        <h1>HỆ THỐNG TRA CỨU KẾT QUẢ THI CFI - HUMG</h1>
+        <p>Tra cứu lịch thi hoặc kết quả thi bằng mã sinh viên và ngày sinh.</p>
+    </section>
+
+    <section class="guide-card">
+        <div class="guide-heading">
+            <span class="info-icon">i</span>
+            <h2>Hướng dẫn tra cứu</h2>
+        </div>
+        <div class="guide-grid">
+            <div class="guide-item"><span class="guide-number">01</span><p>Chọn thông tin tra cứu <strong>Kết quả thi</strong> hoặc <strong>Lịch thi</strong>.</p></div>
+            <div class="guide-item"><span class="guide-number">02</span><p>Chọn loại kỳ thi muốn tra cứu kết quả.</p></div>
+            <div class="guide-item"><span class="guide-number">03</span><p>Nhập các thông tin theo yêu cầu.</p></div>
+            <div class="guide-item"><span class="guide-number">04</span><p>Nhấn <strong>Tra cứu</strong> để xem kết quả.</p></div>
+        </div>
+    </section>
+
+    <section class="search-card">
+        <div class="search-card-header">
+            <div>
+                <span class="eyebrow">CỔNG TRA CỨU SINH VIÊN</span>
+                <h2>Thông tin tra cứu</h2>
+            </div>
+            <span class="check-icon">✓</span>
+        </div>
+
+        <form asp-action="Index" method="post" class="search-form">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="LoaiTraCuu" class="form-label"></label>
+                    <select asp-for="LoaiTraCuu" class="form-select">
+                        <option value="">Chọn lịch thi hoặc kết quả thi</option>
+                        <option value="Kết quả thi">Kết quả thi</option>
+                        <option value="Lịch thi">Lịch thi</option>
+                    </select>
+                    <span asp-validation-for="LoaiTraCuu" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="LoaiKyThi" class="form-label"></label>
+                    <select asp-for="LoaiKyThi" class="form-select">
+                        <option value="Chuẩn đầu ra Tin học (CFI)">Chuẩn đầu ra Tin học (CFI)</option>
+                        <option value="Ứng dụng CNTT cơ bản">Ứng dụng CNTT cơ bản</option>
+                    </select>
+                    <span asp-validation-for="LoaiKyThi" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="MaSinhVien" class="form-label"></label>
+                    <input asp-for="MaSinhVien" class="form-control" placeholder="Ví dụ: 2121051502" />
+                    <span asp-validation-for="MaSinhVien" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="NgaySinh" class="form-label"></label>
+                    <input asp-for="NgaySinh" type="date" class="form-control" />
+                    <span asp-validation-for="NgaySinh" class="text-danger small"></span>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn search-btn">Tra cứu</button>
+                <button type="reset" class="btn reset-btn" id="resetSearch">Làm mới</button>
+            </div>
+        </form>
+
+        @if (!string.IsNullOrEmpty(Model.ThongBao))
+        {
+            <div class="alert @(Model.KhongTimThay ? "alert-danger" : "alert-warning") result-alert" role="alert">
+                @Model.ThongBao
+            </div>
+        }
+
+        @if (Model.KetQua != null)
+        {
+            <div class="result-box">
+                <div class="student-info">
+                    <div><span>Mã sinh viên</span><strong>@Model.KetQua.MaSinhVien</strong></div>
+                    <div><span>Họ và tên</span><strong>@Model.KetQua.HoTen</strong></div>
+                    <div><span>Lớp</span><strong>@Model.KetQua.Lop</strong></div>
+                    <div><span>Loại kỳ thi</span><strong>@Model.KetQua.LoaiKyThi</strong></div>
+                </div>
+
+                @if (Model.LoaiTraCuu == "Kết quả thi")
+                {
+                    <div class="table-responsive">
+                        <table class="table result-table">
+                            <thead><tr><th>Word</th><th>Excel</th><th>PowerPoint</th><th>Tổng điểm</th><th>Kết luận</th></tr></thead>
+                            <tbody><tr>
+                                <td>@Model.KetQua.DiemWord</td>
+                                <td>@Model.KetQua.DiemExcel</td>
+                                <td>@Model.KetQua.DiemPowerPoint</td>
+                                <td>@Model.KetQua.TongDiem.ToString("0.##")</td>
+                                <td><span class="badge-result @(Model.KetQua.KetQua == "Đạt" ? "pass" : "fail")">@Model.KetQua.KetQua</span></td>
+                            </tr></tbody>
+                        </table>
+                    </div>
+                }
+                else
+                {
+                    <div class="table-responsive">
+                        <table class="table result-table">
+                            <thead><tr><th>Ngày thi</th><th>Ca thi</th><th>Phòng thi</th></tr></thead>
+                            <tbody><tr>
+                                <td>@Model.KetQua.NgayThi?.ToString("dd/MM/yyyy")</td>
+                                <td>@Model.KetQua.CaThi</td>
+                                <td>@Model.KetQua.PhongThi</td>
+                            </tr></tbody>
+                        </table>
+                    </div>
+                }
+            </div>
+        }
+    </section>
 </div>
+
+@section Scripts {
+    @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+}
