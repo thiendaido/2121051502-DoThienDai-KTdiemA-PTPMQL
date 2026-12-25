@@ -61,7 +61,7 @@
                 </div>
                 <div class="col-md-6">
                     <label asp-for="NgaySinh" class="form-label"></label>
-                    <input asp-for="NgaySinh" type="date" class="form-control" />
+                    <input asp-for="NgaySinh" type="text" class="form-control ngay-sinh-picker" placeholder="dd/mm/yyyy" autocomplete="off" />
                     <span asp-validation-for="NgaySinh" class="text-danger small"></span>
                 </div>
             </div>
@@ -124,4 +124,14 @@
 
 @section Scripts {
     @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        flatpickr(".ngay-sinh-picker", {
+            dateFormat: "Y-m-d",     // Giá trị gửi về C# Controller (DateTime bind chuẩn)
+            altInput: true,          // Tạo ô hiển thị riêng cho người dùng
+            altFormat: "d/m/Y",      // Ép hiển thị luôn là dd/mm/yyyy
+            allowInput: true,        // Cho phép cả gõ tay lẫn bấm chọn lịch
+            locale: "vn"             // Lịch tiếng Việt
+        });
+    </script>
 }
